@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+  <title>Agenda de Contatos</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <main class="agenda">
+    <header class="cabecalho">
+      <h1>Agenda de Contatos</h1>
+    </header>
+
+    <div class="folha">
+      <section class="ficha" aria-labelledby="titulo-ficha">
+        <h2 id="titulo-ficha">Novo contato</h2>
+        <form id="formulario" novalidate>
+          <label for="nome">Nome</label>
+          <input id="nome" name="nome" type="text" autocomplete="off" aria-required="true">
+
+          <label for="telefone">Telefone</label>
+          <input id="telefone" name="telefone" type="tel" autocomplete="off">
+
+          <button id="adicionar" type="submit" disabled>Adicionar</button>
+          <p id="mensagem" class="mensagem" role="status"></p>
+        </form>
+      </section>
+
+      <section class="registros" aria-labelledby="titulo-lista">
+        <h2 id="titulo-lista">Contatos cadastrados</h2>
+        <p id="lista-vazia" class="lista-vazia">Carregando contatos…</p>
+        <table id="tabela" aria-labelledby="titulo-lista" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Nome</th>
+              <th scope="col">Telefone</th>
+            </tr>
+          </thead>
+          <tbody id="contatos"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
